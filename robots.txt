@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samairra1234.github.io/MarginMate/sitemap.xml
