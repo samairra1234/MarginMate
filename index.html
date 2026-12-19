@@ -1,39 +1,253 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRETIQRA | Intelligent Product Pricing &amp; Profit Analysis</title>
+<meta name="description" content="Find the right price for your products with PRETIQRA. Analyse costs, calculate profit margins, simulate pricing scenarios and make smarter business decisions.">
 <meta name="google-site-verification" content="LvcjGzTUp8W1aEJiBEYXz9wcoLzAyJDkU1fvSXLzJhw" />
-<meta name="theme-color" content="#173d31"><meta name="description" content="MarginMate helps you understand product costs, price with confidence, analyse profitability and plan smarter business scenarios.">
-<title>MarginMate — Know your costs. Price with confidence.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://samairra1234.github.io/MarginMate/">
+<meta name="theme-color" content="#173F32">
+<meta name="application-name" content="PRETIQRA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PRETIQRA">
+<meta property="og:title" content="PRETIQRA | Intelligent Product Pricing &amp; Profit Analysis">
+<meta property="og:description" content="Find the right price for your products with PRETIQRA. Analyse costs, calculate profit margins, simulate pricing scenarios and make smarter business decisions.">
+<meta property="og:url" content="https://samairra1234.github.io/MarginMate/">
+<meta property="og:image" content="https://samairra1234.github.io/MarginMate/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PRETIQRA | Price with intelligence.">
+<meta name="twitter:description" content="Find the right price for your products. Analyse costs, margins, break-even and pricing scenarios.">
+<meta name="twitter:image" content="https://samairra1234.github.io/MarginMate/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PRETIQRA","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://samairra1234.github.io/MarginMate/","description":"Product pricing intelligence: cost per unit, three price recommendations, profit margins, break-even and what-if scenarios.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
 </head>
 <body>
-<div class="app-shell">
-<aside class="sidebar" id="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">M</span><span>margin<span class="brand-light">mate</span><small>FINANCIAL CLARITY</small></span></a>
-<nav class="nav"><p class="nav-label">WORKSPACE</p><button class="nav-link active" data-page="dashboard"><i>◫</i> Overview</button><button class="nav-link" data-page="pricing"><i>⌁</i> Price your product</button><button class="nav-link" data-page="products"><i>▦</i> Product manager</button><button class="nav-link" data-page="breakeven"><i>⌖</i> Break-even analysis</button><button class="nav-link" data-page="simulator"><i>⤢</i> What-if simulator</button><button class="nav-link" data-page="insights"><i>✳</i> Business insights</button><p class="nav-label nav-label-bottom">MANAGE</p><button class="nav-link" data-page="reports"><i>⇩</i> Reports & exports</button></nav>
-<div class="sidebar-bottom"><div class="privacy"><span class="privacy-dot"></span><div><b>Your data stays yours</b><small>Saved on this device only</small></div></div><div class="side-foot">MARGINMATE <span>•</span> BETA 1.0</div></div></aside>
-<main class="main"><header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div><div class="eyebrow" id="topEyebrow">YOUR BUSINESS AT A GLANCE</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><label class="currency-wrap">Currency <select id="currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label><button class="button button-dark" id="quickAdd">＋ Add product</button></div></header>
-<div class="content">
-<section class="page active" id="page-dashboard"><div class="welcome-row"><div><h2>Good business starts with clarity.</h2><p>A clear view of what you're earning, spending and keeping.</p></div><div class="period-control"><span>REPORTING PERIOD</span><select id="period"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></div></div>
-<div class="metric-grid"><article class="metric-card"><div class="metric-head">Total revenue <span class="metric-icon">↗</span></div><strong id="mRevenue">₹0</strong><small>From recorded product sales</small></article><article class="metric-card"><div class="metric-head">Variable costs <span class="metric-icon">⌁</span></div><strong id="mVariable">₹0</strong><small>Production & selling costs</small></article><article class="metric-card"><div class="metric-head">Fixed costs <span class="metric-icon">▤</span></div><strong id="mFixed">₹0</strong><small>Operating overheads</small></article><article class="metric-card dark-metric"><div class="metric-head">Operating profit <span class="metric-icon">✳</span></div><strong id="mProfit">₹0</strong><small id="mMargin">0% overall margin</small></article></div>
-<div class="metric-strip"><div><small>TOTAL CONTRIBUTION</small><b id="mContribution">₹0</b></div><div><small>PROFIT MARGIN</small><b id="mOverallMargin">0%</b></div><div><small>ACTIVE PRODUCTS</small><b id="mProducts">0</b></div><div><small>UNITS SOLD</small><b id="mUnits">0</b></div></div>
-<div class="dashboard-grid"><article class="panel chart-panel"><div class="panel-heading"><div><h3>Revenue & cost overview</h3><p>Based on your current product records</p></div><span class="chart-legend"><i class="legend-revenue"></i> Revenue <i class="legend-cost"></i> Costs</span></div><div class="chart-wrap"><canvas id="overviewChart"></canvas><div class="empty-chart" id="overviewEmpty">Add products to see your financial overview.</div></div></article><article class="panel"><div class="panel-heading"><div><h3>Profitability snapshot</h3><p>Profit by product</p></div></div><div class="chart-wrap short"><canvas id="profitChart"></canvas><div class="empty-chart" id="profitEmpty">Your product comparison will appear here.</div></div></article></div>
-<article class="panel table-panel"><div class="panel-heading"><div><h3>Product performance</h3><p>A quick look at how each product is doing</p></div><button class="text-button" data-goto="products">View all products →</button></div><div id="dashboardProducts"></div></article>
-</section>
-<section class="page" id="page-pricing"><div class="section-intro"><div><span class="section-kicker">PRICING WORKBENCH</span><h2>Price with purpose.</h2><p>Bring every cost together and find a price that supports the business you want to build.</p></div><div class="assumption-pill">↗ Calculations update instantly</div></div>
-<div class="pricing-layout"><div class="panel form-panel"><div class="form-section"><h3>01 <span>Product details</span></h3><div class="field-grid"><label class="field full">Product name<input id="priceName" placeholder="e.g. Everyday tote bag"></label><label class="field">Units being produced<input id="priceUnits" type="number" min="0" step="any" value="100"></label><label class="field">Expected units to sell<input id="priceSellUnits" type="number" min="0" step="any" value="100"></label></div></div>
-<div class="form-section"><div class="section-title-row"><h3>02 <span>Cost breakdown</span></h3><button class="text-button" id="addExpense">＋ Add expense</button></div><div class="cost-head"><span>EXPENSE CATEGORY</span><span>DESCRIPTION</span><span>AMOUNT</span><span></span></div><div id="expenseRows"></div><div class="cost-total"><span>Total production & selling costs</span><b id="costTotal">₹0</b></div></div>
-<div class="form-section"><h3>03 <span>Choose your pricing approach</span></h3><div class="pricing-tabs"><button class="price-tab active" data-method="margin">Target margin</button><button class="price-tab" data-method="markup">Cost-plus markup</button><button class="price-tab" data-method="custom">Custom price</button></div><div class="field-grid"><label class="field" id="targetField">Desired profit margin (%)<input id="targetMargin" type="number" min="0" max="99.99" step="any" value="40"></label><label class="field hidden" id="markupField">Desired markup (%)<input id="targetMarkup" type="number" min="0" step="any" value="50"></label><label class="field hidden" id="customField">Your selling price<input id="customPrice" type="number" min="0" step="any" placeholder="Enter price"></label><label class="field">Fixed costs allocated (optional)<input id="allocatedFixed" type="number" min="0" step="any" value="0"></label></div><p class="helper">Target margin = (selling price − unit cost) ÷ selling price. Markup = (selling price − unit cost) ÷ unit cost.</p></div><button class="button button-dark full-button" id="savePricedProduct">Save as product <span>→</span></button></div>
-<div class="result-column"><div class="result-card"><span class="result-label">SUGGESTED SELLING PRICE / UNIT</span><strong id="suggestedPrice">₹0.00</strong><p id="priceMethodNote">Based on your target profit margin.</p><div class="result-divider"></div><div class="result-row"><span>Cost per unit</span><b id="resultUnitCost">₹0.00</b></div><div class="result-row"><span>Profit per unit</span><b id="resultUnitProfit">₹0.00</b></div><div class="result-row"><span>Profit margin</span><b id="resultMargin">0%</b></div><div class="result-row"><span>Markup</span><b id="resultMarkup">0%</b></div><div class="result-row"><span>Expected total profit</span><b id="resultTotalProfit">₹0.00</b></div><div class="result-row"><span>Break-even quantity*</span><b id="resultBreakEven">—</b></div><div class="result-note">*Includes allocated fixed costs and assumes the unit contribution is positive.</div></div><div class="panel mini-explain"><h3>Understanding your price</h3><p id="priceExplanation">Your suggested price is calculated from your entered costs and chosen pricing approach.</p></div></div></div>
-</section>
-<section class="page" id="page-products"><div class="section-intro"><div><span class="section-kicker">YOUR CATALOGUE</span><h2>Product manager.</h2><p>One place for every product, its costs and its performance.</p></div><button class="button button-dark" id="newProduct">＋ New product</button></div><div class="product-toolbar"><div class="search-box">⌕ <input id="productSearch" placeholder="Search products..."></div><span id="productCount">0 products</span></div><div id="productGrid" class="product-grid"></div></section>
-<section class="page" id="page-breakeven"><div class="section-intro"><div><span class="section-kicker">PROFITABILITY PLANNING</span><h2>Find your break-even point.</h2><p>Understand the sales volume at which your revenue covers every cost.</p></div></div><div class="analysis-layout"><div class="panel form-panel"><h3>Set your assumptions</h3><label class="field">Selling price per unit<input id="bePrice" type="number" min="0" step="any" value="1000"></label><label class="field">Variable cost per unit<input id="beVariable" type="number" min="0" step="any" value="600"></label><label class="field">Total fixed costs<input id="beFixed" type="number" min="0" step="any" value="20000"></label><label class="field">Sales volume to evaluate<input id="beVolume" type="number" min="0" step="any" value="100"></label><p class="helper">Single-product model: assumes a constant selling price and variable cost per unit. For multiple products, use a weighted-average contribution margin.</p></div><div class="analysis-results"><div class="metric-grid three"><div class="metric-card"><small>CONTRIBUTION / UNIT</small><strong id="beContribution">₹400</strong></div><div class="metric-card"><small>CONTRIBUTION MARGIN</small><strong id="beCM">40%</strong></div><div class="metric-card dark-metric"><small>BREAK-EVEN UNITS</small><strong id="beUnits">50</strong></div></div><div class="panel"><div class="panel-heading"><div><h3>Break-even visualisation</h3><p>Revenue and total cost at different sales volumes</p></div></div><div class="chart-wrap"><canvas id="beChart"></canvas></div><div class="be-summary"><div><small>BREAK-EVEN REVENUE</small><b id="beRevenue">₹50,000</b></div><div><small>PROFIT / (LOSS) AT SELECTED VOLUME</small><b id="beProfit">₹20,000</b></div></div></div></div></div></section>
-<section class="page" id="page-simulator"><div class="section-intro"><div><span class="section-kicker">SCENARIO PLANNER</span><h2>What if you changed the inputs?</h2><p>Stress-test your assumptions before making a business decision.</p></div><button class="button button-quiet" id="resetScenario">↺ Reset scenario</button></div><div class="sim-layout"><div class="panel form-panel"><div class="scenario-source"><span>BASELINE BUSINESS</span><select id="scenarioProduct"><option value="all">Use combined product portfolio</option></select></div><div id="scenarioControls"></div></div><div><div class="scenario-results"><span class="result-label">SIMULATED OPERATING PROFIT</span><strong id="simProfit">₹0</strong><span id="simDelta" class="delta">—</span></div><div class="panel"><div class="panel-heading"><div><h3>Before vs. after</h3><p>Financial impact of your scenario</p></div></div><div id="scenarioCompare" class="compare-list"></div></div><div class="panel"><h3>Scenario readout</h3><p id="scenarioNarrative" class="insight-copy">Adjust a scenario input to see its impact.</p></div></div></div></section>
-<section class="page" id="page-insights"><div class="section-intro"><div><span class="section-kicker">DECISIONS, NOT JUST DATA</span><h2>Business insights.</h2><p>Observations generated from your saved product information.</p></div></div><div id="insightGrid" class="insight-grid"></div></section>
-<section class="page" id="page-reports"><div class="section-intro"><div><span class="section-kicker">TAKE YOUR NUMBERS WITH YOU</span><h2>Reports & exports.</h2><p>Download a clean record of your product economics and business performance.</p></div></div><div class="report-grid"><article class="panel report-card"><div class="report-icon">▤</div><h3>Product data</h3><p>All saved products, selling prices, units sold and cost breakdowns in a spreadsheet-friendly file.</p><button class="button button-outline" id="exportProducts">Download products CSV ↓</button></article><article class="panel report-card"><div class="report-icon">◫</div><h3>Financial summary</h3><p>A concise snapshot of revenue, variable costs, fixed costs, contribution and operating profit.</p><button class="button button-outline" id="exportSummary">Download summary CSV ↓</button></article><article class="panel report-card"><div class="report-icon">▧</div><h3>Pricing report</h3><p>Print or save a product pricing report with cost assumptions and suggested selling price.</p><button class="button button-outline" id="printReport">Print pricing report ↗</button></article></div><div class="panel data-note"><h3>About your data</h3><p>MarginMate currently stores information in this browser on this device using local storage. It does not create an account, send data to a server or synchronise between devices. Clearing browser data may erase your records. Export backups regularly.</p><button class="text-button danger-text" id="clearData">Clear all local data</button></div></section>
-<footer class="app-footer"><span>MarginMate <b>•</b> Know your costs. Price with confidence.</span><span>Financial estimates are decision-support tools, not guarantees.</span></footer>
-</div></main></div>
-<div class="modal-backdrop" id="productModal"><div class="modal"><div class="modal-head"><div><span class="section-kicker">PRODUCT DETAILS</span><h2 id="modalTitle">Add a product</h2></div><button class="icon-button" id="closeModal">×</button></div><form id="productForm"><input type="hidden" id="editId"><label class="field">Product name<input id="formName" required maxlength="80" placeholder="Product name"></label><label class="field">Description<input id="formDescription" maxlength="180" placeholder="A short description (optional)"></label><div class="field-grid"><label class="field">Selling price / unit<input id="formPrice" type="number" min="0" step="any" required></label><label class="field">Units sold<input id="formSold" type="number" min="0" step="any" value="0" required></label><label class="field">Units produced<input id="formProduced" type="number" min="0.000001" step="any" value="1" required></label><label class="field">Fixed costs allocated<input id="formFixed" type="number" min="0" step="any" value="0"></label></div><div class="modal-cost-head"><h3>Unit / batch costs</h3><button type="button" class="text-button" id="modalAddCost">＋ Add cost</button></div><div id="modalCostRows"></div><div class="modal-actions"><button type="button" class="button button-quiet" id="cancelModal">Cancel</button><button class="button button-dark" type="submit">Save product</button></div></form></div></div>
-<div class="toast" id="toast"></div><script src="app.js"></script></body></html>
+<div class="splash" id="splash" aria-hidden="true"><div><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#DCE5D9"/><path d="M12 29V11h9.5a6 6 0 0 1 0 12H12" fill="none" stroke="#173F32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#829B86"/></svg>PRETIQRA</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#DCE5D9"/><path d="M12 29V11h9.5a6 6 0 0 1 0 12H12" fill="none" stroke="#173F32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="28" r="2.6" fill="#829B86"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 19 20 5M4 5h4M4 5v4M20 19h-4M20 19v-4M3 21h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5zM8 8.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="mbar">
+  <button class="iconbtn" data-act="nav-open" aria-label="Open navigation"><svg><use href="#i-menu"/></svg></button>
+  <svg width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><b>PRETIQRA</b><span id="mTitle"></span>
+</div>
+<div class="scrim" data-act="nav-close"></div>
+<div class="shell">
+<aside class="side" aria-label="Main navigation">
+  <button class="iconbtn close" data-act="nav-close" aria-label="Close navigation"><svg><use href="#i-x"/></svg></button>
+  <a class="brand" href="#dashboard"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>PRETIQRA</b><small>Price with intelligence.</small></span></a>
+  <nav class="nav">
+    <div class="lab">WORKSPACE</div>
+    <a href="#dashboard"><svg><use href="#i-dash"/></svg>Dashboard</a>
+    <a href="#engine"><svg><use href="#i-spark"/></svg>Price Intelligence<span class="tag">CORE</span></a>
+    <a href="#lab"><svg><use href="#i-flask"/></svg>What-if Lab</a>
+    <a href="#products"><svg><use href="#i-box"/></svg>Products</a>
+    <div class="lab">ANALYSIS</div>
+    <a href="#break-even"><svg><use href="#i-scale"/></svg>Break-even</a>
+    <a href="#insights"><svg><use href="#i-bulb"/></svg>Insights</a>
+    <a href="#reports"><svg><use href="#i-doc"/></svg>Reports &amp; data</a>
+  </nav>
+  <div class="privacy"><i></i><div><b>Private by design</b>Saved in this browser only. Nothing is uploaded.</div></div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow" id="eyebrow">OVERVIEW</div><h1 id="title">Dashboard</h1><p id="lede"></p></div>
+    <div class="tools"><label class="sr" for="currency">Currency</label><select id="currency" class="cur"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select><button class="btn primary" data-act="new"><svg><use href="#i-plus"/></svg>New analysis</button></div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="page" data-page="dashboard" hidden>
+    <div id="dashEmpty" hidden>
+      <div class="welcome">
+        <div><div class="eyebrow" style="color:#A9C2AE">WELCOME TO PRETIQRA</div><h2>Find the price your product deserves.</h2><p>Enter what it really costs to make and sell your product. PRETIQRA calculates your true unit cost, recommends a minimum, recommended and premium price, and shows what each one earns.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" data-act="new">Start your first analysis</button><button class="btn" data-act="sample" style="background:transparent;color:#fff;border-color:rgb(255 255 255/.3)">Try a sample product</button></div></div>
+        <ol><li>Add every cost per unit, plus fees and monthly fixed expenses.</li><li>Set the margin and monthly income you want.</li><li>Compare three prices, then test scenarios in the What-if Lab.</li></ol>
+      </div>
+    </div>
+    <div id="dashBody">
+      <div class="kpis" id="kpis"></div>
+      <div class="dgrid">
+        <div class="grid">
+          <div class="card"><div class="head"><div><h2>Revenue and profit by product</h2><p class="sub">Monthly projection at each product's price in use.</p></div></div><div class="chart" id="dChartBox"><canvas id="cDash" role="img" aria-label="Monthly revenue and profit by product"></canvas></div></div>
+          <div class="card"><div class="head"><div><h2>Margin against target</h2><p class="sub">Net profit margin after all costs, fees and fixed expenses.</p></div></div><div class="chart" id="mChartBox"><canvas id="cMargin" role="img" aria-label="Net margin versus target by product"></canvas></div></div>
+        </div>
+        <div class="grid" style="align-content:start">
+          <div class="card"><div class="head"><h2>Best-performing product</h2></div><div id="best"></div></div>
+          <div class="card"><div class="head"><div><h2>Needs repricing</h2><p class="sub">Current price below the recommended price.</p></div></div><div class="list" id="reprice"></div></div>
+          <div class="card"><div class="head"><div><h2>Low margins</h2><p class="sub">Net margin below target or under 10%.</p></div></div><div class="list" id="lowm"></div></div>
+          <p class="note" id="fixedNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE INTELLIGENCE ENGINE -->
+  <section class="page" data-page="engine" hidden>
+    <div class="egrid">
+      <form class="grid" id="eform" novalidate>
+        <div class="card">
+          <div class="step"><em>1</em><h2>Product</h2></div>
+          <label class="f" for="e_name"><span>Product name</span><input id="e_name" maxlength="80" autocomplete="off" placeholder="e.g. Handmade leather wallet"><span class="err" data-e="name"></span></label>
+        </div>
+        <div class="card">
+          <div class="step"><em>2</em><h2>Variable costs per unit</h2></div>
+          <p class="sub" style="margin:-6px 0 14px">What each single unit costs to make and sell. Leave a field blank if it doesn't apply.</p>
+          <div class="g2" id="costFields"></div>
+          <div class="g2" style="margin-top:14px">
+            <label class="f" for="e_paymentFeePct"><span>Payment processing fee <button type="button" class="tip" data-t="fees" aria-label="About percentage fees">i</button></span><span class="affix post"><input id="e_paymentFeePct" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="0"><i>%</i></span><small>Of the selling price</small><span class="err" data-e="paymentFeePct"></span></label>
+            <label class="f" for="e_commissionPct"><span>Platform commission</span><span class="affix post"><input id="e_commissionPct" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="0"><i>%</i></span><small>Of the selling price</small><span class="err" data-e="commissionPct"></span></label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="step"><em>3</em><h2>Volume and fixed costs</h2></div>
+          <div class="g2">
+            <label class="f" for="e_volume"><span>Expected monthly sales</span><span class="affix post"><input id="e_volume" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 200"><i style="font-size:12.5px">units</i></span><span class="err" data-e="volume"></span></label>
+            <label class="f" for="e_fixedMonthly"><span>Monthly fixed expenses <button type="button" class="tip" data-t="fixed" aria-label="About fixed expenses">i</button></span><span class="affix pre"><i class="sym">₹</i><input id="e_fixedMonthly" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></span><small>Rent, salaries, software… for this product</small><span class="err" data-e="fixedMonthly"></span></label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="step"><em>4</em><h2>Goals and current price</h2></div>
+          <div class="g2">
+            <label class="f" for="e_targetMargin"><span>Desired profit margin <button type="button" class="tip" data-t="net" aria-label="About profit margin">i</button></span><span class="affix post"><input id="e_targetMargin" type="number" inputmode="decimal" min="0" max="99" step="0.1"><i>%</i></span><small>Net, after every cost and fee</small><span class="err" data-e="targetMargin"></span></label>
+            <label class="f" for="e_incomeGoal"><span>Desired monthly income</span><span class="affix pre"><i class="sym">₹</i><input id="e_incomeGoal" type="number" inputmode="decimal" min="0" step="1" placeholder="Optional"></span><small>Profit you want this product to earn</small><span class="err" data-e="incomeGoal"></span></label>
+            <label class="f" for="e_currentPrice"><span>Current selling price</span><span class="affix pre"><i class="sym">₹</i><input id="e_currentPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></span><span class="err" data-e="currentPrice"></span></label>
+            <label class="f" for="e_premiumUplift"><span>Premium scenario uplift</span><span class="affix post"><input id="e_premiumUplift" type="number" inputmode="decimal" min="0" max="500" step="1"><i>%</i></span><small>Above the recommended price</small><span class="err" data-e="premiumUplift"></span></label>
+            <label class="f" for="e_competitors" style="grid-column:1/-1"><span>Competitor prices you know <span class="muted" style="font-weight:400">(optional)</span></span><input id="e_competitors" placeholder="e.g. 1299, 1599, 1899" autocomplete="off"><small>Real prices you have seen, separated by commas. PRETIQRA never invents market data.</small><span class="err" data-e="competitors"></span></label>
+          </div>
+        </div>
+      </form>
+      <div class="sticky grid">
+        <div class="card" id="eResult"></div>
+        <div class="card savebar" style="padding:14px 16px"><span class="status" id="eStatus"></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-act="print-draft"><svg><use href="#i-print"/></svg>Print</button><button class="btn" data-act="lab-draft">Open in What-if Lab</button><button class="btn primary" data-act="save" id="saveBtn">Save analysis</button></div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px"><div class="head"><div><h2>Four measures of profit, kept apart</h2><p class="sub">PRETIQRA reports each separately so they are never confused.</p></div></div>
+      <div class="defs">
+        <div><b>Markup</b><code>net profit ÷ all-in unit cost</code><br>How much you add on top of what a unit costs you in total.</div>
+        <div><b>Gross profit margin</b><code>(price − production cost) ÷ price</code><br>After materials, manufacturing, labour and packaging only.</div>
+        <div><b>Contribution margin</b><code>(price − fees − variable cost) ÷ price</code><br>What each sale leaves over to pay fixed costs.</div>
+        <div><b>Net profit margin</b><code>(contribution − fixed share) ÷ price</code><br>What you actually keep. Your target margin is this one.</div>
+      </div></div>
+  </section>
+
+  <!-- WHAT-IF LAB -->
+  <section class="page" data-page="lab" hidden>
+    <div id="labEmpty"></div>
+    <div class="lgrid" id="labBody">
+      <div class="grid">
+        <div class="card">
+          <label class="f" for="labSrc"><span>Product</span><select id="labSrc"></select></label>
+          <div class="kv" style="margin-top:12px"><span class="muted">Starting price</span><b id="labStart"></b></div>
+          <div style="margin-top:14px"><div class="lbl">Try a scenario</div><div class="chips" id="presets"></div></div>
+        </div>
+        <div class="card"><div class="head"><div><h2>Levers</h2><p class="sub">Results update as you move them.</p></div><button class="btn sm" data-act="lab-reset">Reset</button></div><div id="levers"></div></div>
+        <div class="card"><div class="head"><div><h2>Income goal</h2><p class="sub">What it takes to earn a target monthly income in this scenario.</p></div></div>
+          <label class="f" for="labGoal"><span>Target monthly income</span><span class="affix pre"><i class="sym">₹</i><input id="labGoal" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 100000"></span></label>
+          <div id="goalOut" style="margin-top:12px"></div></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="head"><div><h2>Original vs scenario</h2><p class="sub" id="labSub"></p></div><span id="labBadge"></span></div><div class="cmpcards" id="cmpCards"></div></div>
+        <div class="card"><div class="head"><div><h2>What changed, and why</h2></div></div><ul class="changes" id="changes"></ul></div>
+        <div class="card"><div class="head"><div><h2>Compare scenarios</h2><p class="sub">Save scenarios to line them up against the original.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm primary" data-act="lab-save">Save this scenario</button><button class="btn sm" data-act="lab-csv"><svg><use href="#i-down"/></svg>CSV</button></div></div>
+          <div class="saved" id="savedChips"></div>
+          <div class="chart" style="height:260px;margin-top:12px"><canvas id="cLab" role="img" aria-label="Scenario comparison chart"></canvas></div>
+          <div class="scroll" style="margin-top:12px" id="labTable"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="page" data-page="products" hidden>
+    <div class="card" style="margin-bottom:18px;padding:14px 16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <input id="pSearch" type="search" placeholder="Search products" aria-label="Search products" style="max-width:320px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted" id="pCount" style="font-size:13.5px"></span><button class="btn" data-act="compare" id="cmpBtn" disabled>Compare selected</button></div></div></div>
+    <div class="pgrid" id="pGrid"></div>
+    <div class="card" id="cmpCard" style="margin-top:20px" hidden></div>
+  </section>
+
+  <!-- BREAK-EVEN -->
+  <section class="page" data-page="break-even" hidden>
+    <div class="bgrid">
+      <div class="card">
+        <div class="head"><div><h2>Inputs</h2><p class="sub">Load a product or type your own figures.</p></div></div>
+        <label class="f" for="beSrc"><span>Figures from</span><select id="beSrc"></select></label>
+        <div class="grid" style="gap:12px;margin-top:14px">
+          <label class="f" for="be_price"><span>Selling price per unit</span><span class="affix pre"><i class="sym">₹</i><input id="be_price" type="number" inputmode="decimal" min="0" step="0.01"></span><span class="err" id="be_priceE"></span></label>
+          <label class="f" for="be_fee"><span>Percentage fees</span><span class="affix post"><input id="be_fee" type="number" inputmode="decimal" min="0" max="99" step="0.01"><i>%</i></span><span class="err" id="be_feeE"></span></label>
+          <label class="f" for="be_vc"><span>Variable cost per unit</span><span class="affix pre"><i class="sym">₹</i><input id="be_vc" type="number" inputmode="decimal" min="0" step="0.01"></span><span class="err" id="be_vcE"></span></label>
+          <label class="f" for="be_fixed"><span>Monthly fixed costs</span><span class="affix pre"><i class="sym">₹</i><input id="be_fixed" type="number" inputmode="decimal" min="0" step="0.01"></span><span class="err" id="be_fixedE"></span></label>
+          <label class="f" for="be_vol"><span>Expected monthly sales</span><input id="be_vol" type="number" inputmode="numeric" min="0" step="1"><span class="err" id="be_volE"></span></label>
+        </div>
+        <p class="note">Break-even units = fixed costs ÷ (price × (1 − fees) − variable cost). Assumes one product at a constant price and cost.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="head"><div><h2>Break-even point</h2><p class="sub" id="beSub"></p></div></div>
+          <div id="beBanner"></div><div class="stats4" id="beStats"></div>
+          <div class="chart" style="height:330px"><canvas id="cBE" role="img" aria-label="Break-even chart with revenue, total cost, profit and loss regions"></canvas></div>
+          <div style="margin-top:16px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600;font-size:14px"><label for="beTest">Test a sales volume</label><span id="beTestOut"></span></div><input id="beTest" type="range" min="0" max="100" step="1" value="0"></div></div>
+        <div class="card"><div class="head"><div><h2>Profit at different volumes</h2><p class="sub">Monthly revenue, total costs and profit.</p></div></div><div class="scroll" id="beTable"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="page" data-page="insights" hidden>
+    <div class="card" style="margin-bottom:18px;padding:14px 16px"><label class="f" for="insSrc" style="max-width:420px"><span>Explain results for</span><select id="insSrc"></select></label></div>
+    <div class="igrid" id="insList"></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="page" data-page="reports" hidden>
+    <div class="rgrid">
+      <div class="card"><h2>Product pricing CSV</h2><p>Every saved product: unit cost breakdown, the three recommended prices, margins, break-even and monthly projections.</p><div><button class="btn primary sm" data-act="csv-products"><svg><use href="#i-down"/></svg>Download CSV</button></div></div>
+      <div class="card"><h2>Scenario comparison CSV</h2><p>The original and saved scenarios for the product open in the What-if Lab.</p><div><button class="btn primary sm" data-act="lab-csv"><svg><use href="#i-down"/></svg>Download CSV</button></div></div>
+      <div class="card"><h2>Printable pricing report</h2><p>A clean report of all saved products and their recommendations. In the print dialog choose “Save as PDF” to keep a copy.</p><div><button class="btn primary sm" data-act="print-all"><svg><use href="#i-print"/></svg>Print or save PDF</button></div></div>
+      <div class="card"><h2>Your data</h2><p>Saved only in this browser's local storage on this device. It does not sync to other devices, and clearing browser data deletes it. Export a CSV to keep a copy.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="sample">Add sample product</button><button class="btn sm danger" data-act="clear">Clear all data</button></div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h2>Assumptions</h2>
+      <div class="grid" style="gap:0;margin-top:8px;font-size:14px">
+        <div class="kv"><span>Percentage fees</span><span class="muted" style="text-align:right">Payment and commission fees are charged on the price actually paid (after any discount).</span></div>
+        <div class="kv"><span>Fixed expenses</span><span class="muted" style="text-align:right">Entered per product, spread over its expected monthly sales and counted once. If products share overheads, split them so they are not counted twice.</span></div>
+        <div class="kv"><span>Minimum viable price</span><span class="muted" style="text-align:right">The price at which profit is exactly zero at your expected volume.</span></div>
+        <div class="kv"><span>Recommended price</span><span class="muted" style="text-align:right">The higher of: the price that reaches your target net margin, and the price that reaches your monthly income goal.</span></div>
+        <div class="kv"><span>Premium scenario</span><span class="muted" style="text-align:right">The recommended price plus your uplift, at the same volume. Real demand at a higher price is unknown.</span></div>
+        <div class="kv"><span>Currency</span><span class="muted" style="text-align:right">Changes how amounts are shown. It does not convert them.</span></div>
+      </div></div>
+  </section>
+</main>
+</div>
+
+<dialog id="histDlg" aria-labelledby="histTitle"><div class="dh"><h2 id="histTitle">Saved calculations</h2><button class="iconbtn" data-act="close-dlg" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div class="db" id="histBody"></div></dialog>
+<dialog id="cDlg" aria-labelledby="cTitle" style="width:min(460px,calc(100vw - 24px))"><div class="dh"><h2 id="cTitle"></h2></div><div class="db"><p id="cBody" style="margin:0;color:var(--muted)"></p></div><div class="df"><button class="btn" id="cNo">Cancel</button><button class="btn primary" id="cYes">Confirm</button></div></dialog>
+<div id="printArea"></div>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="pricing.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

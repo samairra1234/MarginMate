@@ -1,37 +1,65 @@
-# MarginMate
+# PRETIQRA
 
-A responsive product-costing and financial analysis web app. Built with vanilla HTML, CSS and JavaScript; Chart.js is loaded from jsDelivr for charts.
+**Price with intelligence.**
 
-## Run locally
+PRETIQRA is a product pricing intelligence and business analysis web app for entrepreneurs, small businesses, independent sellers and startups. It previously ran here as MarginMate. The repository and URL keep that name, so links and Search Console verification keep working.
 
-Open `index.html` in a modern browser. For a local development server on macOS:
+**Live site:** https://samairra1234.github.io/MarginMate/
 
-```bash
-cd marginmate
-python3 -m http.server 8000
+It is a static site (HTML, CSS and JavaScript). There is no backend, no API keys and no paid services, and it runs on GitHub Pages.
+
+## Features
+
+- **Price Intelligence Engine:** you enter per-unit costs (materials, manufacturing, labour, packaging, shipping, marketing, other), payment and commission percentages, monthly fixed expenses, expected monthly sales, an optional current price, a target margin, an optional monthly income goal and optional real competitor prices. It returns three prices (minimum viable, recommended and premium), each showing cost per unit, profit per unit, gross margin, net margin, monthly revenue and monthly profit, with a step-by-step explanation.
+- **What-if Lab:** levers for price, raw materials, production cost, marketing, discount, fixed expenses and volume. It includes one-click scenarios, an income-goal solver, saved scenarios compared against the original, a chart, a "what changed and why" breakdown and a CSV export.
+- **Products:** save, edit, duplicate, delete and compare products, with a history of saved calculations for each one.
+- **Dashboard:** products analysed, average margin, monthly projected revenue and profit, the best-performing product, low-margin products and products that need repricing.
+- **Break-even:** an interactive chart with profit and loss regions, a volume tester and a profit table.
+- **Insights:** plain-language findings calculated from your figures.
+- **Reports:** product and scenario CSV files, plus a printable report (save it as a PDF from the print dialog).
+- **Currencies:** INR, USD, GBP and EUR. Data persists in localStorage, and products saved by the old MarginMate site are imported automatically.
+
+## Formulas
+
+| Measure | Formula |
+|---|---|
+| Variable cost per unit (v) | sum of per-unit costs |
+| Percentage fees (f) | (payment % + commission %) of the price actually charged |
+| Fixed share per unit (a) | monthly fixed expenses ÷ expected monthly units |
+| Recommended price (target net margin m) | (v + a) ÷ (1 − m − f) |
+| Minimum viable price | (v + a) ÷ (1 − f), which gives zero profit at the expected volume |
+| Income-goal price | (v + (fixed + income) ÷ units) ÷ (1 − f) |
+| Contribution per unit | price × (1 − f) − v |
+| Break-even units | fixed ÷ (price × (1 − f) − v), rounded up; none if contribution ≤ 0 |
+| Gross margin | (price − production cost) ÷ price |
+| Net margin | (contribution − a) ÷ price |
+| Markup | net profit ÷ all-in unit cost |
+
+The recommended price is the higher of the target-margin price and the income-goal price. Fixed costs are counted once per product and never added into the variable cost. Example: a ₹500 unit cost with a 40% margin and no fees gives **₹833.33**.
+
+Run the tests (72 checks): `node tests/pricing.test.js`
+
+## Files
+
+```
+index.html          App shell, SEO metadata and Google verification tag
+styles.css          PRETIQRA design system
+pricing.js          Pricing engine (pure functions)
+app.js              Interface, storage, charts and exports
+vendor/chart.umd.js Chart.js 4.4.1 (MIT), hosted locally
+favicon.svg, og-image.png
+tests/pricing.test.js
+sitemap.xml, robots.txt, google35351417ab6d6a18.html (Search Console verification: keep it)
 ```
 
-Then visit http://localhost:8000.
+## Preview locally
 
-## Publish free with GitHub Pages
+```bash
+cd MarginMate
+python3 -m http.server 8000
+# open http://localhost:8000
+```
 
-1. Download/unzip this project.
-2. Open https://github.com/samairra1234/MarginMate.
-3. Choose **Add file → Upload files** and upload `index.html`, `styles.css`, `app.js`, `README.md`, `robots.txt`, and `sitemap.xml` (keep them in the repository root).
-4. Commit to the `main` branch.
-5. Open **Settings → Pages**. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-6. GitHub will show the public URL, expected to be `https://samairra1234.github.io/MarginMate/` after deployment completes.
+## Privacy
 
-## Data and assumptions
-
-- All product data is stored in this browser's localStorage. It is not uploaded, synced, or shared. Clearing browser storage can delete it; export CSV backups.
-- Currency selection changes display formatting; it does not convert exchange rates or convert previously entered amounts.
-- Product costs are treated as the total cost of the entered production batch. Unit cost = total entered costs / units produced.
-- Product operating profit = selling price × units sold − unit cost × units sold − allocated fixed costs.
-- Break-even analysis uses a single-product, constant-price/constant-variable-cost model. Break-even units are rounded up to the next whole unit.
-- What-if analysis applies percentage changes to baseline portfolio inputs and is an estimate. Cost categories are grouped by their labels for raw materials/components/manufacturing, packaging, labour/assembly/finishing, and other variable costs.
-- Margin = profit / selling price; markup = profit / cost. For target-margin pricing, price = fully loaded unit cost / (1 − target margin).
-
-## SEO
-
-The page includes a descriptive title and meta description. `sitemap.xml` and `robots.txt` are included. After deployment, add the site in Google Search Console, verify using the HTML tag or DNS method, submit the sitemap URL, and request indexing. Search indexing and ranking are not guaranteed or immediate.
+All data stays in the visitor's browser (localStorage). Nothing is uploaded and nothing syncs between devices. Clearing browser data deletes it, so export a CSV to keep a copy.
